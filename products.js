@@ -887,7 +887,7 @@ window.WR_PRODUCTS = [
     length: 29,
     price: 150,
     status: "available",
-    images: ["vwa-057-1.jpg", "vwa-057-2.jpg", "vwa-057-3.jpg", "vwa-057-4.jpg", "vwa-057-5.jpg", "vwa-057-6.jpg", "vwa-057-7.jpg"],
+    images: ["vwa-057-1.jpg", "vwa-057-2.jpg", "vwa-057-3.jpg", "vwa-057-4.jpg", "vwa-057-5.jpg", "vwa-057-6.jpg"],
     thumbs: true
   },
   {
