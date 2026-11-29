@@ -1335,7 +1335,7 @@ window.WR_PRODUCTS = [
     condition: "Pre-Loved",
     pit: 21,
     length: 27,
-    price: 150,
+    price: 210,
     status: "available",
     images: ["vwa-087-1.jpg", "vwa-087-2.jpg", "vwa-087-3.jpg", "vwa-087-4.jpg", "vwa-087-5.jpg", "vwa-087-6.jpg", "vwa-087-7.jpg", "vwa-087-8.jpg", "vwa-087-9.jpg", "vwa-087-10.jpg"],
     thumbs: true
