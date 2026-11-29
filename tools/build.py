@@ -41,7 +41,7 @@ def page(fname, title, desc, body, wide_title=None, og=None, ld=None, og_type="w
 {ld_tag}
 <meta name="theme-color" content="#faf8f3">
 <link rel="icon" href="{FAV}">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261129b">
 <link rel="preload" href="fonts/BigShoulders-Bold.ttf" as="font" type="font/ttf" crossorigin>
 <script src="config.js"></script>
 <script src="gate.js"></script>
@@ -82,7 +82,7 @@ def page(fname, title, desc, body, wide_title=None, og=None, ld=None, og_type="w
 </div></footer>
 <noscript><div class="notice">The shop, bag and booking need JavaScript. You can always reach Very Wear Apparel on <a href="https://instagram.com/{IG}">Instagram @{IG}</a>.</div></noscript>
 <script src="products.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=20261129b"></script>
 <script src="signup.js"></script>
 <script src="music.js"></script>
 </body>
@@ -307,7 +307,7 @@ links_html = f"""<!doctype html>
 <meta name="description" content="Pay, follow, shop and book with Very Wear Apparel.">
 <meta name="theme-color" content="#faf8f3">
 <link rel="icon" href="{FAV}">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261129b">
 <script src="config.js"></script>
 <script src="gate.js"></script>
 <style>

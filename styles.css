@@ -282,7 +282,9 @@ a.plate { text-decoration: none; }
 /* zoom */
 .piece .big { cursor: zoom-in; }
 .piece .big.zoomed { touch-action: none; }
-.piece .big img { transition: transform .12s ease-out; }
+.piece .big img, .lb-box img { transition: transform .24s cubic-bezier(.2,.8,.2,1); transform-origin: 50% 50%; backface-visibility: hidden; -webkit-backface-visibility: hidden; -webkit-touch-callout: none; }
+.piece .big.gesture img, .lb-box.gesture img { transition: none !important; }
+.piece .big, .lb-box { overscroll-behavior: contain; -webkit-tap-highlight-color: transparent; }
 .zoom-ctl { position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 6px; z-index: 3; }
 .zoom-ctl button { width: 38px; height: 38px; border: 1px solid var(--ink); background: rgba(250,248,243,.92); color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer; padding: 0; font-family: "Mono", monospace; }
 .zoom-ctl button[hidden] { display: none; }

@@ -234,7 +234,7 @@
     box.appendChild(ctr);
     var rb = ctr.querySelector("[data-zr]");
     function clamp() { var w = box.clientWidth, h = box.clientHeight, mx = (sc - 1) * w / 2, my = (sc - 1) * h / 2; tx = Math.max(-mx, Math.min(mx, tx)); ty = Math.max(-my, Math.min(my, ty)); }
-    function apply() { clamp(); img.style.transform = sc === 1 ? "" : "translate(" + tx + "px," + ty + "px) scale(" + sc + ")"; box.classList.toggle("zoomed", sc > 1); rb.hidden = sc === 1; box.style.cursor = sc > 1 ? "grab" : "zoom-in"; }
+    function apply() { clamp(); img.style.transform = sc === 1 ? "" : "translate3d(" + tx + "px," + ty + "px,0) scale(" + sc + ")"; box.classList.toggle("zoomed", sc > 1); rb.hidden = sc === 1; box.style.cursor = sc > 1 ? "grab" : "zoom-in"; }
     function reset() { sc = 1; tx = ty = 0; apply(); }
     function zoomAt(ns, cx, cy) {
       ns = Math.max(1, Math.min(MAX, ns)); var r = box.getBoundingClientRect(), px = cx - (r.left + r.width / 2), py = cy - (r.top + r.height / 2), k = ns / sc;
@@ -252,29 +252,33 @@
     box.addEventListener("pointerdown", function (e) {
       moved = false; if (e.target.closest && e.target.closest("button")) return;
       if (e.pointerType !== "mouse" || e.button !== 0 || sc === 1) return;
-      drag = { x: e.clientX, y: e.clientY, tx: tx, ty: ty }; moved = false; box.style.cursor = "grabbing"; try { box.setPointerCapture(e.pointerId); } catch (x) {}
+      drag = { x: e.clientX, y: e.clientY, tx: tx, ty: ty }; moved = false; box.style.cursor = "grabbing"; box.classList.add("gesture"); try { box.setPointerCapture(e.pointerId); } catch (x) {}
     });
     box.addEventListener("pointermove", function (e) { if (!drag) return; var dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) moved = true; tx = drag.tx + dx; ty = drag.ty + dy; apply(); });
-    function endDrag() { if (drag) { drag = null; apply(); } }
+    function endDrag() { if (drag) { drag = null; box.classList.remove("gesture"); apply(); } }
     box.addEventListener("pointerup", endDrag); box.addEventListener("pointercancel", endDrag);
     box.addEventListener("click", function (e) { if (moved && !(e.target.closest && e.target.closest("button"))) { e.stopPropagation(); } moved = false; }, true);
     /* touch: pinch, drag when zoomed, double-tap */
     var t0 = null, lastTap = 0;
     function dist(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
     box.addEventListener("touchstart", function (e) {
-      if (e.touches.length === 2) { t0 = { d: dist(e.touches), sc: sc, pinch: true }; }
+      if (e.touches.length === 2) { var a0 = e.touches; t0 = { d: dist(a0), sc: sc, pinch: true, cx: (a0[0].clientX + a0[1].clientX) / 2, cy: (a0[0].clientY + a0[1].clientY) / 2 }; box.classList.add("gesture"); }
       else if (e.touches.length === 1) {
         var t = e.touches[0], now = Date.now();
         if (now - lastTap < 300) { if (sc > 1) reset(); else zoomAt(2.5, t.clientX, t.clientY); lastTap = 0; e.preventDefault(); return; }
-        lastTap = now; t0 = { x: t.clientX, y: t.clientY, tx: tx, ty: ty, pinch: false };
+        lastTap = now; t0 = { x: t.clientX, y: t.clientY, tx: tx, ty: ty, pinch: false }; box.classList.add("gesture");
       }
     }, { passive: false });
     box.addEventListener("touchmove", function (e) {
       if (!t0) return;
-      if (e.touches.length === 2 && t0.pinch) { e.preventDefault(); var m = e.touches, cx = (m[0].clientX + m[1].clientX) / 2, cy = (m[0].clientY + m[1].clientY) / 2; zoomAt(t0.sc * dist(m) / t0.d, cx, cy); }
+      if (e.touches.length === 2 && t0.pinch) { e.preventDefault(); var m = e.touches, cx = (m[0].clientX + m[1].clientX) / 2, cy = (m[0].clientY + m[1].clientY) / 2; tx += cx - t0.cx; ty += cy - t0.cy; t0.cx = cx; t0.cy = cy; zoomAt(t0.sc * dist(m) / t0.d, cx, cy); }
       else if (e.touches.length === 1 && !t0.pinch && sc > 1) { e.preventDefault(); var t = e.touches[0]; tx = t0.tx + t.clientX - t0.x; ty = t0.ty + t.clientY - t0.y; apply(); }
     }, { passive: false });
-    box.addEventListener("touchend", function (e) { if (!e.touches.length) t0 = null; }, { passive: true });
+    box.addEventListener("touchend", function (e) {
+      if (!e.touches.length) { t0 = null; box.classList.remove("gesture"); }
+      else if (e.touches.length === 1 && t0 && t0.pinch) { var t = e.touches[0]; t0 = { x: t.clientX, y: t.clientY, tx: tx, ty: ty, pinch: false }; }
+    }, { passive: true });
+    box.addEventListener("touchcancel", function () { t0 = null; box.classList.remove("gesture"); }, { passive: true });
     apply(); return z;
   }
 
