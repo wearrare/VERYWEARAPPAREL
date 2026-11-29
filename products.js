@@ -1814,7 +1814,7 @@ window.WR_PRODUCTS = [
   },
   {
     id: "VWA-119",
-    name: "Michael Jackson Dangerous World Tour Tee",
+    name: "Michael Jackson King of Pop Dangerous World Tour Tee",
     label: "Faded Tag",
     category: "Tees",
     era: "1992",
@@ -1862,7 +1862,7 @@ window.WR_PRODUCTS = [
     name: "Aaliyah Memorial R&B Rap Tee",
     label: "USA Athletic",
     category: "Tees",
-    era: "Early 2000s",
+    era: "2001",
     size: "XL",
     condition: "Pre-Loved",
     pit: 25,
