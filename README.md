@@ -96,7 +96,7 @@ Measurements shown on each piece: pit to pit (laid flat, armpit seam to armpit s
 ## 12. Orders, shipping and the Google Form inbox
 
 **Shipping prices** live in `config.js` under `shipping`.
-- US: `one` (1 piece) and `few` (2 or 3 pieces). 4 or more pieces shows "message us for shipping".
+- US: `one` (1 piece), `few` (2 or more pieces) and `freeOver` (free shipping at that order total). International is one flat `intl.flat` price.
 - International: each country is mapped to a USPS price group, and each group has a price for up to 1 lb (1 piece) and up to 3 lb (2 or 3 pieces). These are the USPS First-Class Package International Service retail prices from USPS Notice 123. 4 or more pieces shows "message us".
 - Local pickup (free) is `shipping.pickup`. Delete that block to turn it off.
 - When USPS changes its prices, update `groups` (and `us.one` / `us.few`). Delete a line from `countries` to stop shipping to a country.

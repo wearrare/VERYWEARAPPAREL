@@ -164,14 +164,14 @@ faq = head("Good to know", "FAQ", "How buying works, shipping, local pickup, int
 <details><summary>How Do I Pay?</summary><div class="ans">Venmo (@very_wear_apparel) or PayPal (marzsoul@yahoo.com, shows as ILLA&#39;s closet). The amount is the price of your pieces plus shipping, shown on the payment screen. Your order is not final until we confirm your payment.</div></details>
 </div>
 <div class="faq-sec"><h2 class="disp h3">Shipping</h2>
-<details><summary>How Much Is Shipping In The United States?</summary><div class="ans"><span data-cfg="us.one"></span> for 1 piece and <span data-cfg="us.few"></span> for 2 to 3 pieces, paid at checkout. Orders ship by USPS Ground Advantage within 2 to 7 days after your payment is confirmed. For 4 or more pieces, <a href="https://ig.me/m/very_wear_apparel" target="_blank" rel="noopener">message us on Instagram</a> for shipping.</div></details>
+<details><summary>How Much Is Shipping In The United States?</summary><div class="ans"><span data-cfg="us.one"></span> for 1 piece and <span data-cfg="us.few"></span> for 2 or more pieces, with free shipping on orders of <span data-cfg="us.freeOver"></span> or more, paid at checkout. Orders ship by USPS Ground Advantage within 2 to 7 days after your payment is confirmed.</div></details>
 <details><summary>Is Local Pickup Available?</summary><div class="ans">Yes, and it is free for Columbia, SC and nearby towns. Choose Local Pickup at checkout and enter your town. After you pay, we email you to set a time and share the pickup address.</div></details>
 <details><summary>How Soon Will My Order Ship?</summary><div class="ans">Orders ship within 2 to 7 days after your payment is confirmed. That is how long it takes us to pack and send your order. The time USPS takes to deliver it is separate, and we email you your tracking number when it ships.</div></details>
 <details><summary>Can I Change My Address After I Order?</summary><div class="ans">Yes. Use the link on the thank-you screen to send your shipping details again, or <a href="https://ig.me/m/very_wear_apparel" target="_blank" rel="noopener">message us</a> before your order ships.</div></details>
 </div>
 <div class="faq-sec"><h2 class="disp h3">International Shipping</h2>
-<details><summary>Do You Ship Internationally?</summary><div class="ans">Yes. Use the <a href="international.html">international order page</a>. Choose your country and the shipping price appears in your total before you pay.</div></details>
-<details><summary>How Is International Shipping Priced?</summary><div class="ans">By country, straight from the USPS price list for First-Class Package International Service. 1 piece uses the price for up to 1 lb. 2 to 3 pieces use the price for up to 3 lb. For 4 or more pieces, <a href="https://ig.me/m/very_wear_apparel" target="_blank" rel="noopener">message us</a>.</div></details>
+<details><summary>Do You Ship Internationally?</summary><div class="ans">Yes. Use the <a href="international.html">international order page</a>. International shipping is <span data-cfg="intl.flat"></span>. Choose your country and the shipping is added to your total before you pay.</div></details>
+<details><summary>How Is International Shipping Priced?</summary><div class="ans">International shipping is one flat <span data-cfg="intl.flat"></span> per order, however many pieces you buy. It ships by USPS First-Class Package International Service.</div></details>
 <details><summary>How Long Does It Take?</summary><div class="ans">USPS does not publish a delivery time for this service. Delivery varies by destination and is not guaranteed. Tracking is available to select countries only.</div></details>
 <details><summary>Who Pays Customs, Duties And Taxes?</summary><div class="ans">Your country may charge import duties, taxes and fees. These are not included in your order total. If they are not prepaid, the buyer usually pays them before the package is delivered. Other restrictions may apply based on the destination country, and you are responsible for knowing what your country allows.</div></details>
 </div>
@@ -198,7 +198,7 @@ faq = head("Good to know", "FAQ", "How buying works, shipping, local pickup, int
 page("faq.html", "FAQ | Very Wear Apparel", "Shipping, local pickup, international orders, offers, final sale policy, and what to expect from vintage and used garments at Very Wear Apparel.", faq)
 
 # ---------------------------------------------------------------- INTERNATIONAL ORDER
-intl = head("Outside the United States", "International Order", "Fill in your details, choose your country, and your shipping price is added to the total before you pay with Venmo or PayPal.") + """
+intl = head("Outside the United States", "International Order", "Fill in your details, choose your country, and your $35 shipping is added to the total before you pay with Venmo or PayPal.") + """
 <section><div class="wrap"><div data-mount="intl"></div></div></section>
 """
 page("international.html", "International Order | Very Wear Apparel", "International order page for Very Wear Apparel. Choose your country, see your USPS shipping price, and pay with Venmo or PayPal.", intl)
@@ -375,7 +375,7 @@ for p in PRODUCTS:
 <div><h1 class="disp h2">{html.escape(name)}</h1>{price_html}
 <dl class="spec">{spec}</dl>
 <p><a class="btn" href="shop.html#{pid}">{'Add to bag in the shop' if status == 'available' else 'Back to the shop'}</a></p>
-<p class="hint">Every piece is one of one and sold as shown. US shipping is $14 for one piece, $20 for 2 to 3. International shipping is priced by country at checkout. Ships within 2 to 7 days of payment. All sales are final. Details are on the <a href="faq.html">FAQ</a>.</p></div></div></div></section>"""
+<p class="hint">Every piece is one of one and sold as shown. US shipping is $10 for one piece, $15 for 2+, free shipping on orders $200+. International shipping is $35. Ships within 2 to 7 days of payment. All sales are final. Details are on the <a href="faq.html">FAQ</a>.</p></div></div></div></section>"""
     page(fname, title, desc, body, og=imgs[0], ld=ld, og_type="product", logo_tag="div")
     urls.append(fname)
 

@@ -56,9 +56,10 @@
   function bagTotal() { return bag.reduce(function (s, id) { return s + byId(id).price; }, 0); }
   var SH = C.shipping || {};
   // price for n pieces to a region ("us" or "intl"; intl needs the country). null = message us for shipping.
-  function shipFor(region, n, country) {
-    if (n < 1 || n > (SH.maxPieces || 3)) return null;
-    if (region === "us") return n === 1 ? +SH.us.one : +SH.us.few;
+  function shipFor(region, n, country, subtotal) {
+    if (n < 1 || n > (SH.maxPieces || 999)) return null;
+    if (region === "us") return (SH.us.freeOver && subtotal >= SH.us.freeOver) ? 0 : (n === 1 ? +SH.us.one : +SH.us.few);
+    if (SH.intl && SH.intl.flat != null) return SH.intl.countries && SH.intl.countries[country] != null ? +SH.intl.flat : null;
     var g = SH.intl && SH.intl.countries && SH.intl.countries[country], row = g && SH.intl.groups[g];
     return row ? row[n === 1 ? 0 : 1] : null;
   }
@@ -152,13 +153,13 @@
     var form = $("[data-co]", body), sel = intl ? $("#co-country", body) : null;
     var delSel = $("#co-del", body);
     function pick() { return !!delSel && delSel.value === "pickup"; }
-    function cur() { return pick() ? 0 : shipFor(region, n, intl ? sel.value : ""); }
+    function cur() { return pick() ? 0 : shipFor(region, n, intl ? sel.value : "", sub); }
     function sync() {
       var sc = cur(), tooMany = !pick() && n > (SH.maxPieces || 3), go = $("[data-go]", body);
       var pk = pick(); $("[data-shipaddr]", body).hidden = pk; $("[data-pickaddr]", body).hidden = !pk; var ph = $("[data-pickhint]", body); if (ph) ph.hidden = !pk;
       $("[data-dm]", body).hidden = !tooMany;
       $("[data-shipname]", body).textContent = pk ? "Local pickup" : (intl ? (sel.value || "") : "United States");
-      $("[data-shipamt]", body).textContent = tooMany ? "Message us" : (pk ? "Free" : (sc == null ? "Choose country" : money(sc)));
+      $("[data-shipamt]", body).textContent = tooMany ? "Message us" : (pk ? "Free" : (sc == null ? "Choose country" : (sc === 0 ? "Free" : money(sc))));
       $("[data-total]", body).textContent = sc == null ? "-" : money(sub + sc);
       go.disabled = sc == null;
     }
@@ -299,7 +300,7 @@
     var OF = C.offers || {}, canOffer = OF.enabled !== false && p.offers !== false && isBuyable(p);
     if (isBuyable(p)) action = (inBag(p.id) ? '<button class="btn" data-viewbag>In your bag - view bag</button>' : '<button class="btn" data-add>Add to bag - ' + money(p.price) + "</button>") +
       (canOffer ? ' <button class="btn ghost" data-offer>Make An Offer</button><p class="hint">' + esc(OF.note || "") + "</p>" : "") +
-      (isBuyable(p) && SH.us ? '<p class="hint">US shipping: ' + money(SH.us.one) + " for one piece, " + money(SH.us.few) + " for 2 to 3. International shipping is priced by country at checkout. All sales are final.</p>" : "");
+      (isBuyable(p) && SH.us ? '<p class="hint">US shipping: ' + money(SH.us.one) + " for one piece, " + money(SH.us.few) + " for 2+, free shipping on orders " + money(SH.us.freeOver) + "+. International shipping: " + money(SH.intl.flat) + ". All sales are final.</p>" : "");
     else if (p.status === "archive") action = '<p class="notice">This piece lives in The Archive and is not for sale. Curious about it? <a href="' + dmLink() + '" target="_blank" rel="noopener">Message us</a>.</p>';
     else action = '<button class="btn" disabled>' + (p.status === "sold" ? "Sold" : "On hold") + "</button>";
     body.innerHTML = '<div class="piece"><div><div class="big">' + (imgs[0] ? '<img data-big src="' + esc(imgPath(imgs[0])) + '" alt="' + esc(p.name) + '" draggable="false">' : "") + (imgs.length > 1 ? '<button class="gal-nav prev" data-prev aria-label="Previous photo">&#8249;</button><button class="gal-nav next" data-next aria-label="Next photo">&#8250;</button><span class="gal-count mono" data-count>1 / ' + imgs.length + '</span>' : "") + '</div>' +
