@@ -1462,7 +1462,7 @@ window.WR_PRODUCTS = [
   },
   {
     id: "VWA-096",
-    name: "Jim Tweedy Cool Cats Art Tee",
+    name: "Jim Tweedy Where's Charlie Cat Art Tee",
     label: "Mark Athletic",
     category: "Tees",
     era: "1996",
